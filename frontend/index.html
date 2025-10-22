@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guarani Language Learning</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <nav class="sidebar" role="navigation" aria-label="Main navigation">
+            <div class="logo">
+                <h1>Guarani Learn</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#" data-page="dashboard" class="nav-link active" aria-current="page">
+                    <span class="icon">📊</span>
+                    <span>Dashboard</span>
+                </a></li>
+                <li><a href="#" data-page="lessons" class="nav-link">
+                    <span class="icon">📚</span>
+                    <span>Lessons</span>
+                </a></li>
+                <li><a href="#" data-page="glossary" class="nav-link">
+                    <span class="icon">📖</span>
+                    <span>Glossary</span>
+                </a></li>
+                <li><a href="#" data-page="exercises" class="nav-link">
+                    <span class="icon">✏️</span>
+                    <span>Exercises</span>
+                </a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content" role="main">
+            <header class="top-bar">
+                <h2 id="page-title">Dashboard</h2>
+                <button class="chat-toggle" aria-label="Open AI Teacher Chat" title="Chat with AI Teacher">
+                    💬 AI Teacher
+                </button>
+            </header>
+
+            <div id="content-area" class="content-area">
+                <div id="dashboard-page" class="page active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">📚</div>
+                            <div class="stat-content">
+                                <h3>Total Lessons</h3>
+                                <p class="stat-value" id="total-lessons">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">✅</div>
+                            <div class="stat-content">
+                                <h3>Completed</h3>
+                                <p class="stat-value" id="completed-lessons">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📖</div>
+                            <div class="stat-content">
+                                <h3>Vocabulary</h3>
+                                <p class="stat-value" id="total-terms">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📈</div>
+                            <div class="stat-content">
+                                <h3>Progress</h3>
+                                <p class="stat-value" id="completion-percentage">0%</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-progress">
+                        <h3>Recent Activity</h3>
+                        <div id="recent-activity" class="activity-list">
+                            <p class="loading">Loading...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="lessons-page" class="page">
+                    <div class="page-header">
+                        <h3>Available Lessons</h3>
+                        <div class="filter-group">
+                            <label for="difficulty-filter">Filter by difficulty:</label>
+                            <select id="difficulty-filter" class="filter-select">
+                                <option value="">All Levels</option>
+                                <option value="beginner">Beginner</option>
+                                <option value="intermediate">Intermediate</option>
+                                <option value="advanced">Advanced</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="lessons-list" class="lessons-grid">
+                        <p class="loading">Loading lessons...</p>
+                    </div>
+                </div>
+
+                <div id="glossary-page" class="page">
+                    <div class="page-header">
+                        <h3>Guarani Glossary</h3>
+                        <div class="search-box">
+                            <input type="search" id="glossary-search" placeholder="Search terms..." aria-label="Search glossary terms">
+                        </div>
+                    </div>
+                    <div id="glossary-list" class="glossary-grid">
+                        <p class="loading">Loading glossary...</p>
+                    </div>
+                </div>
+
+                <div id="exercises-page" class="page">
+                    <div class="page-header">
+                        <h3>Practice Exercises</h3>
+                        <div class="filter-group">
+                            <label for="lesson-filter">Select lesson:</label>
+                            <select id="lesson-filter" class="filter-select">
+                                <option value="">Choose a lesson</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="exercises-container">
+                        <p class="info-message">Select a lesson to view exercises</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <aside class="chat-panel" role="complementary" aria-label="AI Teacher Chat">
+            <div class="chat-header">
+                <h3>AI Teacher</h3>
+                <button class="chat-close" aria-label="Close chat">×</button>
+            </div>
+            <div class="chat-messages" id="chat-messages" role="log" aria-live="polite">
+                <div class="chat-message bot">
+                    <p>Mba'éichapa! I'm your Guarani AI teacher. Ask me anything about the Guarani language!</p>
+                </div>
+            </div>
+            <form class="chat-input-form" id="chat-form">
+                <input type="text" id="chat-input" placeholder="Ask a question..." aria-label="Chat message" required>
+                <button type="submit" aria-label="Send message">Send</button>
+            </form>
+        </aside>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
